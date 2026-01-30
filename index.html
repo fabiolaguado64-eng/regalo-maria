@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi preciosa 💖</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .pantalla {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* ---------- PANTALLA INICIO ---------- */
+    #inicio h1 {
+      font-size: 2.3em;
+      color: #b23a48;
+      margin-bottom: 8px;
+      animation: latido 2s infinite;
+    }
+
+    .osito-central {
+      font-size: 180px;
+      margin: 6px 0 14px 0;
+      animation: flotarSuave 4s ease-in-out infinite;
+      user-select: none;
+      filter: drop-shadow(0 8px 15px rgba(0,0,0,0.2));
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      border: none;
+      padding: 14px 34px;
+      border-radius: 30px;
+      font-size: 1.15em;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    /* ---------- PANTALLA MENSAJE ---------- */
+    #mensaje {
+      display: none;
+      position: relative;
+    }
+
+    #mensaje h2 {
+      font-size: 2.2em;
+      color: #c44569;
+      margin-bottom: 10px;
+      z-index: 3;
+      font-weight: 600;
+    }
+
+    #mensaje p {
+      font-size: 1.2em;
+      max-width: 680px;
+      line-height: 1.45;
+      color: #7a2e3a;
+      z-index: 3;
+      font-weight: 400;
+    }
+
+    #mensaje p br {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* ---------- OSOS LATERALES ---------- */
+    .osito-lado {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 260px;
+      opacity: 0.16;
+      animation: flotarSuave 5s ease-in-out infinite;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .osito-izq { left: -35px; }
+    .osito-der { right: -35px; }
+
+    /* ---------- CORAZONES Y FLORES ---------- */
+    .flotante {
+      position: absolute;
+      bottom: -40px;
+      animation: subir 8s linear forwards;
+      opacity: 0.85;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes subir {
+      to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* ---------- ANIMACIONES ---------- */
+    @keyframes latido {
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes flotarSuave {
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    /* ---------- CELULAR ---------- */
+    @media (max-width: 600px) {
+      #inicio h1 { font-size: 2em; }
+      .osito-central { font-size: 145px; }
+      #mensaje h2 { font-size: 1.9em; }
+      #mensaje p { font-size: 1.05em; }
+      .osito-lado { font-size: 200px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🎵 MÚSICA -->
+  <audio id="musica">
+    <source src="https://cdn.pixabay.com/audio/2022/10/16/audio_5c2b6e3f3b.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PANTALLA INICIAL -->
+  <div class="pantalla" id="inicio">
+    <h1>Para mi preciosa<br>Maria Palencia 💕</h1>
+    <div class="osito-central">🧸</div>
+    <button onclick="mostrarMensaje()">Oprime aquí 💖</button>
+  </div>
+
+  <!-- PANTALLA MENSAJE -->
+  <div class="pantalla" id="mensaje">
+    <div class="osito-lado osito-izq">🧸</div>
+    <div class="osito-lado osito-der">🧸</div>
+
+    <h2>🎂 Feliz Cumpleaños 🎂</h2>
+    <p>
+      Hoy no es un día cualquiera, hoy es el día en que el mundo se volvió un poco más bonito porque llegaste tú.<br><br>
+
+      Deseo de corazón que este nuevo año de vida te regale sonrisas sinceras,
+      momentos que te abracen el alma y razones para creer aún más en ti y en todo lo bueno que mereces.<br><br>
+
+      Eres una mujer especial, de esas que dejan huella sin proponérselo,
+      que iluminan con su forma de ser.<br><br>
+
+      Gracias por existir, por ser como eres y por hacer este mundo un lugar un poquito mejor.
+      Hoy celebra tu vida, tu historia y todo lo que aún está por venir.<br><br>
+
+      Que nunca olvides lo valiosa que eres y que este cumpleaños
+      sea solo el inicio de un año increíble para ti. 🎂✨
+
+      Recuerda siempre que la quiero muchisimo "❤️".<br><br>
+      ATT : Fabio Laguado
+    </p>
+  </div>
+
+  <script>
+    function mostrarMensaje() {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("mensaje").style.display = "flex";
+
+      const musica = document.getElementById("musica");
+      musica.currentTime = 0;
+      musica.volume = 0.4;
+      musica.play().catch(() => {});
+
+      setInterval(() => {
+        const e = document.createElement("div");
+        e.className = "flotante";
+        e.innerHTML = ["❤️","🌸","💖","🌷"][Math.floor(Math.random()*4)];
+        e.style.left = Math.random()*100 + "vw";
+        e.style.fontSize = (22 + Math.random()*22) + "px";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 8000);
+      }, 450);
+    }
+  </script>
+
+</body>
+</html>
